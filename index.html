@@ -253,6 +253,39 @@
     @keyframes balloon-float { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-9px) rotate(2deg); } }
     
     .badge-register { font-size: 10px; font-family: var(--font-main); padding: 2px 7px; border-radius: 999px; background: var(--amber-300); color: #6E5320; font-weight: 800; text-transform: uppercase; letter-spacing: 0.3px; white-space: nowrap; }
+    .exposure-card h3 { display: flex !important; flex-wrap: wrap; align-items: center; justify-content: flex-start !important; gap: 4px 8px; }
+    .alt-word { font-weight: 700; color: var(--text-2); font-size: 0.8em; white-space: nowrap; }
+    .card-tools { display: flex; align-items: center; gap: 6px; }
+    .star-btn { border: 2px solid var(--tint-light); background: #fff; border-radius: 999px; font-weight: 800; font-size: 12px; padding: 3px 9px; cursor: pointer; color: var(--text-2); }
+    .star-btn { font-size: 15px; padding: 1px 8px; color: #c9c9c9; }
+    .star-btn.on { color: #e0a100; border-color: #f2d27a; background: #fff8e1; }
+    .stress { margin: -4px 0 8px; font-size: 16px; color: var(--text-2); letter-spacing: .3px; }
+    .stress b { color: #0b3b37; text-transform: uppercase; }
+    .cols { margin-top: 8px; font-size: 15px; color: var(--text-2); }
+    .cols span { font-weight: 800; color: #0b3b37; margin-right: 4px; }
+    .quiz-bar { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 22px 0 10px; }
+    .q-btn { border: 2px solid var(--hero-ocean-teal); background: var(--hero-ocean-teal); color: #fff; border-radius: 999px; padding: 10px 18px; font-weight: 800; font-size: 16px; cursor: pointer; font-family: inherit; }
+    .q-btn.big { font-size: 18px; padding: 12px 24px; }
+    .q-btn.ghost { background: #fff; color: var(--hero-ocean-teal); }
+    .q-btn:disabled { opacity: .5; cursor: default; }
+    .quiz-box { background: #fff; border: 2px solid var(--tint-light); border-radius: 20px; padding: 20px 22px; margin: 10px 0 24px; }
+    .quiz-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; color: var(--text-2); margin-bottom: 8px; }
+    .quiz-q { font-size: 19px; font-weight: 800; margin: 6px 0; }
+    .quiz-s { font-size: 20px; line-height: 1.6; margin: 6px 0 12px; }
+    .q-gap { display: inline-block; min-width: 90px; border-bottom: 3px solid var(--hero-ocean-teal); }
+    .quiz-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+    .q-opt { border: 2px solid var(--tint-light); background: #fff; border-radius: 14px; padding: 12px; font-size: 18px; font-weight: 800; cursor: pointer; font-family: inherit; }
+    .q-opt:hover:not(:disabled) { border-color: var(--hero-ocean-teal); }
+    .q-opt:disabled { color: #1d2b2a; opacity: 1; cursor: default; }
+    .q-opt.ok { border-color: #15803d; background: #dcfce7; }
+    .q-opt.no { border-color: #c2410c; background: #ffedd5; }
+    .quiz-fb { margin-top: 12px; font-size: 17px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .quiz-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .card-top .badge-basic { margin-bottom: 0; }
+    .say-btn { border: 2px solid var(--tint-light); background: #fff; border-radius: 999px; width: 38px; height: 38px; font-size: 18px; cursor: pointer; vertical-align: middle; margin: 0 6px; line-height: 1; }
+    .say-btn:hover, .say-btn:focus-visible { border-color: var(--hero-ocean-teal); outline: none; }
+    .say-btn.small { width: 30px; height: 30px; font-size: 14px; margin: 0 0 0 4px; }
     .badge-basic { font-size: 17px; font-family: var(--font-main); padding: 5px 12px; border-radius: 8px; background: #DCEBF5; color: #234E6B; font-weight: 800; display: inline-block; margin-bottom: 10px; border: 1px solid #B9D4E8; }
 
     .context-highlight { background: var(--amber-300); color: var(--text); font-weight: 800; font-size: 20px; padding: 2px 8px; border-radius: 6px; display: inline-block; }
@@ -573,6 +606,9 @@
       <div class="exposure-grid" id="exposure-grid-content">
         <!-- Rendered via JS -->
       </div>
+      <div class="quiz-bar"><button type="button" class="q-btn big" onclick="startQuiz('topic')">✅ Check yourself on this topic</button>
+        <button type="button" class="q-btn ghost" id="hardBtn" onclick="startQuiz('hard')">⭐ My difficult words (0)</button></div>
+      <div class="quiz-box" id="quizBox" hidden></div>
 
       <!-- EXACT REGISTER SWITCHER -->
       <div class="register-switcher-container">
@@ -669,90 +705,90 @@
     // --- COMPLETE DATASET: ALL 51 ADJECTIVES ACROSS 12 CATEGORIES ---
     const adjectiveData = {
       "Size, Scale & Quantity": [
-        { word: "Huge", basic: "very big", reg: "Everyday", def: "Extremely large in size or amount.", ex: "The company made a <span class='context-highlight'>huge</span> profit last year." },
-        { word: "Enormous", basic: "very big", reg: "Descriptive", def: "Very great in size or amount.", ex: "They live in an <span class='context-highlight'>enormous</span> house with ten rooms." },
-        { word: "Tiny", basic: "very small", reg: "Everyday", def: "Extremely small in size.", ex: "The kitten was <span class='context-highlight'>tiny</span> when we found it." },
-        { word: "Massive", basic: "very big / heavy", reg: "Descriptive / News", def: "Very large, heavy, or powerful.", ex: "A <span class='context-highlight'>massive</span> crowd gathered for the free concert." },
-        { word: "Minor", basic: "small / not serious", reg: "Neutral", def: "Not very important, serious, or large.", ex: "There was only a <span class='context-highlight'>minor</span> problem with our travel plans." },
-        { word: "Countless", basic: "very many", reg: "Descriptive", def: "Too many to count.", ex: "She has made <span class='context-highlight'>countless</span> friends all over the world." }
+        { word: "Huge", basic: "very big", alt: "", reg: "Everyday", def: "Extremely large in size or amount.", ex: "The company made a <span class='context-highlight'>huge</span> profit last year." },
+        { word: "Enormous", basic: "very big", alt: "", reg: "Descriptive", def: "Very great in size or amount.", ex: "They live in an <span class='context-highlight'>enormous</span> house with ten rooms." },
+        { word: "Tiny", basic: "very small", alt: "", reg: "Everyday", def: "Extremely small in size.", ex: "The kitten was <span class='context-highlight'>tiny</span> when we found it." },
+        { word: "Massive", basic: "very big", alt: "", reg: "Descriptive", def: "Very large, heavy, or powerful.", ex: "A <span class='context-highlight'>massive</span> crowd gathered for the free concert." },
+        { word: "Minor", basic: "small", alt: "", reg: "Neutral", def: "Not very important, serious, or large.", ex: "There was only a <span class='context-highlight'>minor</span> problem with our travel plans." },
+        { word: "Countless", basic: "very many", alt: "", reg: "Descriptive", def: "Too many to count.", ex: "She has made <span class='context-highlight'>countless</span> friends all over the world." }
       ],
       "Quality & Evaluation": [
-        { word: "Excellent", basic: "very good", reg: "Everyday / Review", def: "Extremely good; of the highest quality.", ex: "The food at that little restaurant is <span class='context-highlight'>excellent</span>." },
-        { word: "Helpful", basic: "good / useful", reg: "Neutral", def: "Giving help; useful to someone.", ex: "Drinking plenty of water is <span class='context-highlight'>helpful</span> for your skin." },
-        { word: "Lovely", basic: "beautiful / nice", reg: "Everyday / Spoken", def: "Very beautiful, pleasant, or enjoyable.", ex: "We stayed in a <span class='context-highlight'>lovely</span> little cottage by the lake." },
-        { word: "Harmful", basic: "bad", reg: "Neutral / Health", def: "Causing harm or damage to someone or something.", ex: "Too much sugar can be <span class='context-highlight'>harmful</span> to your health." },
-        { word: "Poor", basic: "low quality / bad", reg: "Neutral", def: "Of a low standard; not good.", ex: "The hotel got bad reviews because of its <span class='context-highlight'>poor</span> service." },
-        { word: "Terrible", basic: "very bad", reg: "Everyday / Spoken", def: "Extremely bad or unpleasant.", ex: "We had <span class='context-highlight'>terrible</span> weather during our camping trip." }
+        { word: "Excellent", basic: "very good", alt: "", reg: "Everyday", def: "Extremely good; of the highest quality.", ex: "The food at that little restaurant is <span class='context-highlight'>excellent</span>." },
+        { word: "Helpful", basic: "useful", alt: "", reg: "Neutral", def: "Giving help; useful to someone.", ex: "Drinking plenty of water is <span class='context-highlight'>helpful</span> for your skin." },
+        { word: "Lovely", basic: "nice", alt: "", reg: "Spoken", def: "Very beautiful, pleasant, or enjoyable.", ex: "We stayed in a <span class='context-highlight'>lovely</span> little cottage by the lake." },
+        { word: "Harmful", basic: "bad", alt: "", reg: "Neutral", def: "Causing harm or damage to someone or something.", ex: "Too much sugar can be <span class='context-highlight'>harmful</span> to your health." },
+        { word: "Poor", basic: "bad", alt: "low-quality", reg: "Neutral", def: "Of a low standard; not good.", ex: "The hotel got bad reviews because of its <span class='context-highlight'>poor</span> service." },
+        { word: "Terrible", basic: "very bad", alt: "", reg: "Spoken", def: "Extremely bad or unpleasant.", ex: "We had <span class='context-highlight'>terrible</span> weather during our camping trip." }
       ],
       "Importance & Priority": [
-        { word: "Important", basic: "matters a lot", reg: "Neutral", def: "Having great value, meaning, or influence.", ex: "It's <span class='context-highlight'>important</span> to arrive at the airport on time." },
-        { word: "Key", basic: "main / most important", reg: "Neutral / Business", def: "Of great importance; essential to success.", ex: "Daily practice is the <span class='context-highlight'>key</span> factor in learning a language." },
-        { word: "Necessary", basic: "needed", reg: "Neutral / Formal", def: "Needed in order to do or achieve something.", ex: "A valid passport is <span class='context-highlight'>necessary</span> for international travel." },
-        { word: "Core", basic: "central / most important", reg: "Neutral / Business", def: "The most central or important part of something.", ex: "Respect for others is a <span class='context-highlight'>core</span> value at our school." }
+        { word: "Important", basic: "matters a lot", alt: "", reg: "Neutral", def: "Having great value, meaning, or influence.", ex: "It's <span class='context-highlight'>important</span> to arrive at the airport on time." },
+        { word: "Key", basic: "main", alt: "", reg: "Business", def: "Of great importance; essential to success.", ex: "Daily practice is the <span class='context-highlight'>key</span> factor in learning a language." },
+        { word: "Necessary", basic: "needed", alt: "essential", reg: "Formal", def: "Needed in order to do or achieve something.", ex: "A valid passport is <span class='context-highlight'>necessary</span> for international travel." },
+        { word: "Core", basic: "main", alt: "central", reg: "Business", def: "The most central or important part of something.", ex: "Respect for others is a <span class='context-highlight'>core</span> value at our school." }
       ],
       "Intelligence, Ideas & Arguments": [
-        { word: "Clever", basic: "smart", reg: "Everyday", def: "Quick to understand, learn, and find solutions.", ex: "She came up with a <span class='context-highlight'>clever</span> way to save money." },
-        { word: "Smart", basic: "intelligent", reg: "Everyday", def: "Having or showing quick intelligence.", ex: "He's a <span class='context-highlight'>smart</span> student who always gets good grades." },
-        { word: "Wise", basic: "sensible / experienced", reg: "Neutral / Literary", def: "Having good judgment, usually based on experience.", ex: "My grandmother always gives me <span class='context-highlight'>wise</span> advice." },
-        { word: "Believable", basic: "you can believe it", reg: "Neutral", def: "Able to be believed; seeming true.", ex: "His excuse for being late actually sounded <span class='context-highlight'>believable</span>." },
-        { word: "Convincing", basic: "makes you agree", reg: "Neutral / Formal", def: "Able to make people believe that something is true.", ex: "She gave a <span class='context-highlight'>convincing</span> argument for the new plan." },
-        { word: "Unclear", basic: "not clear", reg: "Neutral / Formal", def: "Difficult to understand or see clearly.", ex: "The instructions were <span class='context-highlight'>unclear</span>, so we called for help." },
-        { word: "Confusing", basic: "hard to understand", reg: "Everyday", def: "Difficult to understand; causing confusion.", ex: "The map was so <span class='context-highlight'>confusing</span> that we got lost twice." }
+        { word: "Clever", basic: "smart", alt: "", reg: "Everyday", def: "Quick to understand, learn, and find solutions.", ex: "She came up with a <span class='context-highlight'>clever</span> way to save money." },
+        { word: "Smart", basic: "clever", alt: "intelligent", reg: "Everyday", def: "Having or showing quick intelligence.", ex: "He's a <span class='context-highlight'>smart</span> student who always gets good grades." },
+        { word: "Wise", basic: "sensible", alt: "", reg: "Neutral", def: "Having good judgment, usually based on experience.", ex: "My grandmother always gives me <span class='context-highlight'>wise</span> advice." },
+        { word: "Believable", basic: "easy to believe", alt: "plausible", reg: "Neutral", def: "Able to be believed; seeming true.", ex: "His excuse for being late actually sounded <span class='context-highlight'>believable</span>." },
+        { word: "Convincing", basic: "makes you agree", alt: "persuasive", reg: "Formal", def: "Able to make people believe that something is true.", ex: "She gave a <span class='context-highlight'>convincing</span> argument for the new plan." },
+        { word: "Unclear", basic: "not clear", alt: "vague", reg: "Formal", def: "Difficult to understand or see clearly.", ex: "The instructions were <span class='context-highlight'>unclear</span>, so we called for help." },
+        { word: "Confusing", basic: "hard to understand", alt: "", reg: "Everyday", def: "Difficult to understand; causing confusion.", ex: "The map was so <span class='context-highlight'>confusing</span> that we got lost twice." }
       ],
       "Emotions & Moods": [
-        { word: "Delighted", basic: "very happy", reg: "Neutral / Formal", def: "Feeling great pleasure or happiness.", ex: "She was <span class='context-highlight'>delighted</span> with her exam results." },
-        { word: "Thrilled", basic: "very excited", reg: "Everyday / Spoken", def: "Extremely pleased and excited.", ex: "The kids were <span class='context-highlight'>thrilled</span> about the trip to the zoo." },
-        { word: "Satisfied", basic: "happy with it", reg: "Neutral", def: "Pleased because something happened the way you wanted.", ex: "He felt <span class='context-highlight'>satisfied</span> after finishing the difficult project." },
-        { word: "Upset", basic: "sad / unhappy", reg: "Everyday", def: "Unhappy, worried, or disappointed about something.", ex: "She was really <span class='context-highlight'>upset</span> when she lost her phone." },
-        { word: "Gloomy", basic: "sad", reg: "Descriptive", def: "Feeling sad or without much hope.", ex: "He's been feeling a bit <span class='context-highlight'>gloomy</span> since he lost his job." },
-        { word: "Discouraged", basic: "losing confidence", reg: "Neutral", def: "Having lost confidence, hope, or enthusiasm.", ex: "Don't get <span class='context-highlight'>discouraged</span> if you fail on your first try." },
-        { word: "Frustrated", basic: "annoyed", reg: "Everyday", def: "Feeling annoyed because you cannot do or achieve something.", ex: "I was <span class='context-highlight'>frustrated</span> when my computer crashed again." }
+        { word: "Delighted", basic: "very happy", alt: "", reg: "Formal", def: "Feeling great pleasure or happiness.", ex: "She was <span class='context-highlight'>delighted</span> with her exam results." },
+        { word: "Thrilled", basic: "very excited", alt: "", reg: "Spoken", def: "Extremely pleased and excited.", ex: "The kids were <span class='context-highlight'>thrilled</span> about the trip to the zoo." },
+        { word: "Satisfied", basic: "happy", alt: "content", reg: "Neutral", def: "Pleased because something happened the way you wanted.", ex: "He felt <span class='context-highlight'>satisfied</span> after finishing the difficult project." },
+        { word: "Upset", basic: "sad", alt: "", reg: "Everyday", def: "Unhappy, worried, or disappointed about something.", ex: "She was really <span class='context-highlight'>upset</span> when she lost her phone." },
+        { word: "Gloomy", basic: "sad", alt: "", reg: "Descriptive", def: "Feeling sad or without much hope.", ex: "He's been feeling a bit <span class='context-highlight'>gloomy</span> since he lost his job." },
+        { word: "Discouraged", basic: "less confident", alt: "disheartened", reg: "Neutral", def: "Having lost confidence, hope, or enthusiasm.", ex: "Don't get <span class='context-highlight'>discouraged</span> if you fail on your first try." },
+        { word: "Frustrated", basic: "annoyed", alt: "", reg: "Everyday", def: "Feeling annoyed because you cannot do or achieve something.", ex: "I was <span class='context-highlight'>frustrated</span> when my computer crashed again." }
       ],
       "Personal Character & Attitude": [
-        { word: "Hardworking", basic: "works hard", reg: "Neutral / Work", def: "Someone who puts a lot of effort into their work.", ex: "She's a <span class='context-highlight'>hardworking</span> employee who never misses a deadline." },
-        { word: "Welcoming", basic: "friendly to guests", reg: "Neutral / Tourism", def: "Making people feel welcome and comfortable.", ex: "The local people were very <span class='context-highlight'>welcoming</span> to tourists." },
-        { word: "Friendly", basic: "kind / nice", reg: "Everyday", def: "Kind, pleasant, and easy to get along with.", ex: "Our new neighbour is really <span class='context-highlight'>friendly</span>." },
-        { word: "Nervous", basic: "worried", reg: "Everyday", def: "Feeling worried or afraid about something that might happen.", ex: "I always feel <span class='context-highlight'>nervous</span> before an exam." },
-        { word: "Unwilling", basic: "doesn't want to", reg: "Neutral", def: "Not wanting to do something.", ex: "He was <span class='context-highlight'>unwilling</span> to change his holiday plans." },
-        { word: "Fair", basic: "not biased", reg: "Neutral / Essay", def: "Treating everyone in an equal and reasonable way.", ex: "The teacher tried to be <span class='context-highlight'>fair</span> to all of her students." }
+        { word: "Hardworking", basic: "works hard", alt: "diligent", reg: "Work", def: "Someone who puts a lot of effort into their work.", ex: "She's a <span class='context-highlight'>hardworking</span> employee who never misses a deadline." },
+        { word: "Welcoming", basic: "friendly to guests", alt: "hospitable", reg: "Tourism", def: "Making people feel welcome and comfortable.", ex: "The local people were very <span class='context-highlight'>welcoming</span> to tourists." },
+        { word: "Friendly", basic: "kind", alt: "", reg: "Everyday", def: "Kind, pleasant, and easy to get along with.", ex: "Our new neighbour is really <span class='context-highlight'>friendly</span>." },
+        { word: "Nervous", basic: "worried", alt: "anxious", reg: "Everyday", def: "Feeling worried or afraid about something that might happen.", ex: "I always feel <span class='context-highlight'>nervous</span> before an exam." },
+        { word: "Unwilling", basic: "doesn't want to", alt: "reluctant", reg: "Neutral", def: "Not wanting to do something.", ex: "He was <span class='context-highlight'>unwilling</span> to change his holiday plans." },
+        { word: "Fair", basic: "not biased", alt: "impartial", reg: "Essay", def: "Treating everyone in an equal and reasonable way.", ex: "The teacher tried to be <span class='context-highlight'>fair</span> to all of her students." }
       ],
       "Environment, Places & Tourism": [
-        { word: "Beautiful", basic: "pretty", reg: "Everyday", def: "Very attractive or pleasing to look at.", ex: "We visited a <span class='context-highlight'>beautiful</span> village high in the mountains." },
-        { word: "Scenic", basic: "nice view", reg: "Travel / Review", def: "Having beautiful natural scenery.", ex: "They took the <span class='context-highlight'>scenic</span> route along the coast." },
-        { word: "Busy", basic: "a lot happening", reg: "Everyday", def: "Full of activity or things to do.", ex: "I had a really <span class='context-highlight'>busy</span> week at work." },
-        { word: "Crowded", basic: "full of people", reg: "Neutral / Travel", def: "Full of people; having little space.", ex: "The market was <span class='context-highlight'>crowded</span> on Saturday morning." },
-        { word: "Old-fashioned", basic: "outdated", reg: "Everyday", def: "No longer modern; belonging to the past.", ex: "That old phone looks really <span class='context-highlight'>old-fashioned</span> now." },
-        { word: "Eco-friendly", basic: "green / good for nature", reg: "Neutral / Essay", def: "Not harmful to the environment.", ex: "The city is buying more <span class='context-highlight'>eco-friendly</span> buses." }
+        { word: "Beautiful", basic: "pretty", alt: "picturesque", reg: "Everyday", def: "Very attractive or pleasing to look at.", ex: "We visited a <span class='context-highlight'>beautiful</span> village high in the mountains." },
+        { word: "Scenic", basic: "with nice views", alt: "", reg: "Travel", def: "Having beautiful natural scenery.", ex: "They took the <span class='context-highlight'>scenic</span> route along the coast." },
+        { word: "Busy", basic: "a lot happening", alt: "hectic", reg: "Everyday", def: "Full of activity or things to do.", ex: "I had a really <span class='context-highlight'>busy</span> week at work." },
+        { word: "Crowded", basic: "full of people", alt: "packed", reg: "Travel", def: "Full of people; having little space.", ex: "The market was <span class='context-highlight'>crowded</span> on Saturday morning." },
+        { word: "Old-fashioned", basic: "old", alt: "outdated", reg: "Everyday", def: "No longer modern; belonging to the past.", ex: "That old phone looks really <span class='context-highlight'>old-fashioned</span> now." },
+        { word: "Eco-friendly", basic: "green", alt: "sustainable", reg: "Essay", def: "Not harmful to the environment.", ex: "The city is buying more <span class='context-highlight'>eco-friendly</span> buses." }
       ],
       "Cost & Value": [
-        { word: "Affordable", basic: "not too expensive", reg: "Neutral / Review", def: "Cheap enough for most people to buy.", ex: "The new housing project offers <span class='context-highlight'>affordable</span> apartments." },
-        { word: "Cheap", basic: "low price", reg: "Everyday", def: "Costing little money.", ex: "We found some really <span class='context-highlight'>cheap</span> flights for our holiday." },
-        { word: "Overpriced", basic: "too expensive", reg: "Everyday / Complaint", def: "Priced higher than it should be.", ex: "Tourists complained that the hotel drinks were <span class='context-highlight'>overpriced</span>." },
-        { word: "Precious", basic: "very valuable", reg: "Descriptive", def: "Of great value; loved and hard to replace.", ex: "These old family photos are <span class='context-highlight'>precious</span> to us." }
+        { word: "Affordable", basic: "not too expensive", alt: "reasonable", reg: "Review", def: "Cheap enough for most people to buy.", ex: "The new housing project offers <span class='context-highlight'>affordable</span> apartments." },
+        { word: "Cheap", basic: "not expensive", alt: "inexpensive", reg: "Everyday", def: "Costing little money.", ex: "We found some really <span class='context-highlight'>cheap</span> flights for our holiday." },
+        { word: "Overpriced", basic: "too expensive", alt: "", reg: "Complaint", def: "Priced higher than it should be.", ex: "Tourists complained that the hotel drinks were <span class='context-highlight'>overpriced</span>." },
+        { word: "Precious", basic: "very valuable", alt: "priceless", reg: "Descriptive", def: "Of great value; loved and hard to replace.", ex: "These old family photos are <span class='context-highlight'>precious</span> to us." }
       ],
       "Speed, Change & Time": [
-        { word: "Quick", basic: "fast", reg: "Everyday", def: "Happening or moving fast.", ex: "The city has seen <span class='context-highlight'>quick</span> growth in recent years." },
-        { word: "Sudden", basic: "happens without warning", reg: "Neutral", def: "Happening quickly and without warning.", ex: "There was a <span class='context-highlight'>sudden</span> change in the weather." },
-        { word: "Slow", basic: "not fast", reg: "Everyday", def: "Taking a long time; not fast.", ex: "We noticed a <span class='context-highlight'>slow</span> improvement in his health." },
-        { word: "Brief", basic: "short", reg: "Neutral / Formal", def: "Lasting only a short time.", ex: "He gave a <span class='context-highlight'>brief</span> explanation before leaving." },
-        { word: "Unavoidable", basic: "can't be avoided", reg: "Neutral / Essay", def: "Certain to happen; impossible to avoid.", ex: "Some changes at work are simply <span class='context-highlight'>unavoidable</span>." }
+        { word: "Quick", basic: "fast", alt: "rapid", reg: "Everyday", def: "Happening or moving fast.", ex: "The city has seen <span class='context-highlight'>quick</span> growth in recent years." },
+        { word: "Sudden", basic: "unexpected", alt: "abrupt", reg: "Neutral", def: "Happening quickly and without warning.", ex: "There was a <span class='context-highlight'>sudden</span> change in the weather." },
+        { word: "Slow", basic: "not fast", alt: "gradual", reg: "Everyday", def: "Taking a long time; not fast.", ex: "We noticed a <span class='context-highlight'>slow</span> improvement in his health." },
+        { word: "Brief", basic: "short", alt: "", reg: "Formal", def: "Lasting only a short time.", ex: "He gave a <span class='context-highlight'>brief</span> explanation before leaving." },
+        { word: "Unavoidable", basic: "can't be avoided", alt: "inevitable", reg: "Essay", def: "Certain to happen; impossible to avoid.", ex: "Some changes at work are simply <span class='context-highlight'>unavoidable</span>." }
       ],
       "Difficulty & Workload": [
-        { word: "Tough", basic: "hard / difficult", reg: "Everyday", def: "Difficult to do or deal with.", ex: "Climbing the mountain was a <span class='context-highlight'>tough</span> challenge." },
-        { word: "Tiring", basic: "makes you tired", reg: "Everyday / Work", def: "Making you feel physically or mentally tired.", ex: "Working night shifts as a nurse is really <span class='context-highlight'>tiring</span>." },
-        { word: "Simple", basic: "easy", reg: "Neutral", def: "Easy to understand or do; not complicated.", ex: "The instructions were <span class='context-highlight'>simple</span> to follow." },
-        { word: "Easy", basic: "not difficult", reg: "Everyday", def: "Not difficult; done without much effort.", ex: "The listening test was surprisingly <span class='context-highlight'>easy</span> this time." }
+        { word: "Tough", basic: "hard", alt: "challenging", reg: "Everyday", def: "Difficult to do or deal with.", ex: "Climbing the mountain was a <span class='context-highlight'>tough</span> challenge." },
+        { word: "Tiring", basic: "makes you tired", alt: "exhausting", reg: "Work", def: "Making you feel physically or mentally tired.", ex: "Working night shifts as a nurse is really <span class='context-highlight'>tiring</span>." },
+        { word: "Simple", basic: "easy", alt: "straightforward", reg: "Neutral", def: "Easy to understand or do; not complicated.", ex: "The instructions were <span class='context-highlight'>simple</span> to follow." },
+        { word: "Easy", basic: "not difficult", alt: "effortless", reg: "Everyday", def: "Not difficult; done without much effort.", ex: "The listening test was surprisingly <span class='context-highlight'>easy</span> this time." }
       ],
       "Frequency & Prevalence": [
-        { word: "Common", basic: "happens often", reg: "Neutral", def: "Found or happening often.", ex: "Working from home has become very <span class='context-highlight'>common</span>." },
-        { word: "Popular", basic: "liked by many", reg: "Everyday", def: "Liked, enjoyed, or used by many people.", ex: "Yoga has become extremely <span class='context-highlight'>popular</span> in recent years." },
-        { word: "Rare", basic: "hard to find", reg: "Neutral / Science", def: "Not happening, seen, or found very often.", ex: "Clean drinking water became <span class='context-highlight'>rare</span> during the drought." },
-        { word: "Unusual", basic: "not normal", reg: "Neutral", def: "Not happening or seen very often; not typical.", ex: "It's <span class='context-highlight'>unusual</span> to see snow here in April." }
+        { word: "Common", basic: "happens often", alt: "widespread", reg: "Neutral", def: "Found or happening often.", ex: "Working from home has become very <span class='context-highlight'>common</span>." },
+        { word: "Popular", basic: "liked by many", alt: "", reg: "Everyday", def: "Liked, enjoyed, or used by many people.", ex: "Yoga has become extremely <span class='context-highlight'>popular</span> in recent years." },
+        { word: "Rare", basic: "hard to find", alt: "scarce", reg: "Science", def: "Not happening, seen, or found very often.", ex: "Clean drinking water became <span class='context-highlight'>rare</span> during the drought." },
+        { word: "Unusual", basic: "not normal", alt: "", reg: "Neutral", def: "Not happening or seen very often; not typical.", ex: "It's <span class='context-highlight'>unusual</span> to see snow here in April." }
       ],
       "Certainty & Clarity": [
-        { word: "Sure (to)", basic: "certain to", reg: "Spoken / Essay", def: "Certain or very likely to happen.", ex: "If you study hard, you are <span class='context-highlight'>sure to</span> pass the exam." },
-        { word: "Clear", basic: "obvious", reg: "Neutral", def: "Easy to see, hear, or understand.", ex: "It became <span class='context-highlight'>clear</span> that we needed a new plan." },
-        { word: "Obvious", basic: "easy to see", reg: "Everyday", def: "Easy to see, notice, or understand; clear.", ex: "It was <span class='context-highlight'>obvious</span> that he was very tired." }
+        { word: "Sure (to)", basic: "certain to", alt: "bound to", reg: "Spoken", def: "Certain or very likely to happen.", ex: "If you study hard, you are <span class='context-highlight'>sure</span> to pass the exam." },
+        { word: "Clear", basic: "plain", alt: "evident", reg: "Neutral", def: "Easy to see, hear, or understand.", ex: "It became <span class='context-highlight'>clear</span> that we needed a new plan." },
+        { word: "Obvious", basic: "easy to see", alt: "apparent", reg: "Everyday", def: "Easy to see, notice, or understand; clear.", ex: "It was <span class='context-highlight'>obvious</span> that he was very tired." }
       ]
     };
 
@@ -1252,14 +1288,155 @@
       'linear-gradient(135deg, #F2FAF8 0%, #E6F3F0 100%)'
     ];
 
+    /* word stress (CAPS = stressed syllable) and common partners for every word */
+    const wordExtra = {
+      "Huge": {qd:["unwilling", "hardworking"], st:"HUGE", col:["a huge profit", "a huge mistake", "a huge difference"]},
+      "Enormous": {qd:["frustrated", "unwilling"], st:"e-NOR-mous", col:["an enormous house", "an enormous amount", "an enormous effort"]},
+      "Tiny": {qd:["overpriced", "eco-friendly"], pi:1, st:"TI-ny", col:["a tiny room", "a tiny bit", "tiny details"]},
+      "Massive": {qd:["affordable", "brief"], st:"MAS-sive", col:["a massive crowd", "a massive increase", "massive damage"]},
+      "Minor": {qd:["thrilled", "welcoming"], st:"MI-nor", col:["a minor problem", "a minor injury", "minor changes"]},
+      "Countless": {qd:["overpriced", "unavoidable"], st:"COUNT-less", col:["countless times", "countless hours", "countless examples"]},
+      "Excellent": {qd:["unwilling", "hardworking"], st:"EX-cel-lent", col:["excellent service", "an excellent idea", "in excellent condition"]},
+      "Helpful": {qd:["crowded", "sudden"], st:"HELP-ful", col:["helpful advice", "a helpful tip", "very helpful"]},
+      "Lovely": {qd:["unwilling", "frustrated"], st:"LOVE-ly", col:["a lovely day", "a lovely surprise", "lovely weather"]},
+      "Harmful": {qd:["thrilled", "welcoming"], st:"HARM-ful", col:["harmful effects", "harmful to health", "harmful chemicals"]},
+      "Poor": {qd:["unwilling", "thrilled"], st:"POOR", col:["poor service", "poor quality", "in poor condition"]},
+      "Terrible": {qd:["hardworking", "unwilling"], st:"TER-ri-ble", col:["terrible weather", "a terrible mistake", "feel terrible"]},
+      "Important": {qd:["countless", "crowded"], st:"im-POR-tant", col:["an important decision", "important information", "it's important to"]},
+      "Key": {qd:["gloomy", "overpriced"], st:"KEY", col:["the key factor", "a key role", "key to success"]},
+      "Necessary": {qd:["gloomy", "crowded"], pi:1, st:"NEC-es-sar-y", col:["absolutely necessary", "if necessary", "necessary for"]},
+      "Core": {qd:["tiring", "overpriced"], st:"CORE", col:["a core value", "core subjects", "the core of the problem"]},
+      "Clever": {qd:["gloomy", "crowded"], st:"CLEV-er", col:["a clever idea", "a clever trick", "clever at maths"]},
+      "Smart": {qd:["overpriced", "scenic"], st:"SMART", col:["a smart student", "a smart move", "smart clothes"]},
+      "Wise": {qd:["crowded", "overpriced"], st:"WISE", col:["wise advice", "a wise decision", "older and wiser"]},
+      "Believable": {qd:["crowded", "eco-friendly"], st:"be-LIEV-a-ble", col:["a believable story", "a believable excuse", "believable characters"]},
+      "Convincing": {qd:["crowded", "scenic"], st:"con-VIN-cing", col:["a convincing argument", "convincing evidence", "a convincing win"]},
+      "Unclear": {qd:["overpriced", "scenic"], pi:1, st:"un-CLEAR", col:["it is unclear", "unclear instructions", "remain unclear"]},
+      "Confusing": {qd:["thrilled", "hardworking"], st:"con-FU-sing", col:["a confusing map", "confusing instructions", "find it confusing"]},
+      "Delighted": {qd:["overpriced", "scenic"], pi:1, st:"de-LIGHT-ed", col:["delighted with", "delighted to hear", "absolutely delighted"]},
+      "Thrilled": {qd:["overpriced", "eco-friendly"], pi:1, st:"THRILLED", col:["thrilled about", "thrilled to bits", "absolutely thrilled"]},
+      "Satisfied": {qd:["overpriced", "scenic"], pi:1, st:"SAT-is-fied", col:["satisfied with", "a satisfied customer", "feel satisfied"]},
+      "Upset": {qd:["affordable", "scenic"], pi:1, st:"up-SET", col:["upset about", "get upset", "an upset stomach"]},
+      "Gloomy": {qd:["affordable", "overpriced"], st:"GLOO-my", col:["gloomy weather", "a gloomy mood", "feel gloomy"]},
+      "Discouraged": {qd:["affordable", "scenic"], st:"dis-COUR-aged", col:["get discouraged", "feel discouraged", "discouraged by"]},
+      "Frustrated": {qd:["affordable", "scenic"], pi:1, st:"frus-TRA-ted", col:["frustrated with", "get frustrated", "feel frustrated"]},
+      "Hardworking": {qd:["overpriced", "scenic"], st:"hard-WORK-ing", col:["a hardworking student", "hardworking people", "a hardworking team"]},
+      "Welcoming": {qd:["overpriced", "unavoidable"], st:"WEL-com-ing", col:["a welcoming atmosphere", "warm and welcoming", "welcoming to visitors"]},
+      "Friendly": {qd:["overpriced", "unavoidable"], st:"FRIEND-ly", col:["a friendly smile", "friendly people", "friendly with"]},
+      "Nervous": {qd:["overpriced", "scenic"], st:"NER-vous", col:["feel nervous", "nervous about", "a nervous laugh"]},
+      "Unwilling": {qd:["scenic", "overpriced"], pi:1, st:"un-WILL-ing", col:["unwilling to", "unwilling to change", "unwilling to help"]},
+      "Fair": {qd:["crowded", "unwilling"], st:"FAIR", col:["a fair price", "fair to everyone", "fair and square"]},
+      "Beautiful": {qd:["unwilling", "frustrated"], st:"BEAU-ti-ful", col:["a beautiful view", "a beautiful day", "beautiful scenery"]},
+      "Scenic": {qd:["unwilling", "delighted"], st:"SCE-nic", col:["the scenic route", "scenic views", "a scenic drive"]},
+      "Busy": {qd:["affordable", "scenic"], st:"BUS-y", col:["a busy week", "a busy street", "busy with"]},
+      "Crowded": {qd:["unwilling", "delighted"], st:"CROWD-ed", col:["a crowded bus", "crowded streets", "crowded with"]},
+      "Old-fashioned": {qd:["unwilling", "thrilled"], st:"old-FASH-ioned", col:["old-fashioned clothes", "old-fashioned ideas", "an old-fashioned phone"]},
+      "Eco-friendly": {qd:["delighted", "unwilling"], st:"e-co-FRIEND-ly", col:["eco-friendly products", "eco-friendly transport", "eco-friendly packaging"]},
+      "Affordable": {qd:["unwilling", "frustrated"], st:"af-FORD-a-ble", col:["affordable housing", "affordable prices", "an affordable option"]},
+      "Cheap": {qd:["unwilling", "delighted"], st:"CHEAP", col:["cheap flights", "dirt cheap", "cheap and cheerful"]},
+      "Overpriced": {qd:["hardworking", "unwilling"], st:"o-ver-PRICED", col:["overpriced drinks", "an overpriced hotel", "grossly overpriced"]},
+      "Precious": {qd:["crowded", "eco-friendly"], st:"PRE-cious", col:["precious memories", "precious time", "precious metals"]},
+      "Quick": {qd:["welcoming", "unwilling"], st:"QUICK", col:["a quick question", "a quick look", "quick growth"]},
+      "Sudden": {qd:["hardworking", "overpriced"], st:"SUD-den", col:["a sudden change", "a sudden noise", "all of a sudden"]},
+      "Slow": {qd:["overpriced", "crowded"], st:"SLOW", col:["slow progress", "a slow start", "slow and steady"]},
+      "Brief": {qd:["crowded", "overpriced"], st:"BRIEF", col:["a brief explanation", "a brief visit", "in brief"]},
+      "Unavoidable": {qd:["scenic", "delighted"], st:"un-a-VOID-a-ble", col:["unavoidable delays", "simply unavoidable", "an unavoidable problem"]},
+      "Tough": {qd:["overpriced", "unwilling"], st:"TOUGH", col:["a tough challenge", "a tough decision", "tough times"]},
+      "Tiring": {qd:["overpriced", "scenic"], st:"TI-ring", col:["a tiring day", "a tiring journey", "really tiring"]},
+      "Simple": {qd:["crowded", "gloomy"], st:"SIM-ple", col:["simple instructions", "a simple question", "keep it simple"]},
+      "Easy": {qd:["overpriced", "scenic"], st:"EA-sy", col:["an easy question", "easy to use", "take it easy"]},
+      "Common": {qd:["delighted", "scenic"], st:"COM-mon", col:["a common problem", "common sense", "very common"]},
+      "Popular": {qd:["unwilling", "frustrated"], pi:1, st:"POP-u-lar", col:["popular with", "a popular choice", "hugely popular"]},
+      "Rare": {qd:["thrilled", "hardworking"], st:"RARE", col:["a rare opportunity", "a rare species", "rare to see"]},
+      "Unusual": {qd:["overpriced", "hardworking"], st:"un-U-su-al", col:["unusual weather", "it's unusual to", "an unusual name"]},
+      "Sure (to)": {qd:["crowded", "scenic"], st:"SURE", col:["sure to pass", "be sure to", "make sure"]},
+      "Clear": {qd:["hardworking", "overpriced"], st:"CLEAR", col:["clear instructions", "make it clear", "it became clear that"]},
+      "Obvious": {qd:["affordable", "welcoming"], st:"OB-vi-ous", col:["obvious reasons", "an obvious mistake", "it's obvious that"]}
+    };
+    const xOf = w => wordExtra[w] || {hu:'', st:'', col:[]};
+    const stressHTML = st => st ? st.split('-').map(p => p === p.toUpperCase() && /[A-Z]/.test(p) ? `<b>${p.toLowerCase()}</b>` : p).join('·') : '';
+
+    /* ⭐ difficult words (saved on this device) */
+    const HARD_KEY = 'poc_levelup_b1_hard';
+    function hardWords(){ try { return JSON.parse(localStorage.getItem(HARD_KEY) || '[]'); } catch(e){ return []; } }
+    function setHard(list){ try { localStorage.setItem(HARD_KEY, JSON.stringify([...new Set(list)])); } catch(e){} updateHardBtn(); }
+    function toggleHard(w){ const h = hardWords(); setHard(h.includes(w) ? h.filter(x=>x!==w) : [...h, w]); const b = document.querySelector(`[data-star="${CSS.escape(w)}"]`); if (b) b.classList.toggle('on', hardWords().includes(w)); }
+    function updateHardBtn(){ const b = document.getElementById('hardBtn'); if (b){ const n = hardWords().length; b.textContent = `⭐ My difficult words (${n})`; b.disabled = !n; } }
+
+    /* ✅ Check yourself: 8 quick questions from the open topic (or from the difficult words) */
+    let quiz = null;
+    const shuffleArr = a => { a = [...a]; for (let i = a.length-1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const cleanWord = w => w.replace(/\s*\(.*?\)/, '').toLowerCase();
+    /* every word has two checked wrong options (qd) that cannot fit its sentence or phrase, so each question has exactly one right answer;
+       "a"/"an" before the gap becomes "a(n)" so the article gives nothing away */
+    const gapIn = html => html.replace(/\b([Aa])n? (<span class=["']context-highlight["']>)/, '$1(n) $2').replace(/<span class=["']context-highlight["']>.*?<\/span>/, '<span class="q-gap">______</span>');
+    function makeQuestions(items){
+      const qs = [];
+      shuffleArr(items).forEach((it, i) => {
+        const x = xOf(it.word), a = cleanWord(it.word), opts = shuffleArr([a, ...(x.qd || [])]);
+        const kind = i % 3, pi = x.pi === undefined ? 0 : x.pi, phrase = pi >= 0 ? (x.col || [])[pi] : '';
+        if (kind === 1) qs.push({w:it.word, q:`Upgrade the everyday word: <b>${it.basic}</b>`, s:'', a, opts});
+        else if (kind === 2 && phrase && new RegExp(a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i').test(phrase))
+          qs.push({w:it.word, q:'Which word makes a natural phrase?', s:phrase.replace(new RegExp('\\b(a|an) ' + a, 'i'), 'a(n) ' + a).replace(new RegExp(a, 'i'), '______'), a, opts});
+        else qs.push({w:it.word, q:'Which word completes the sentence?', s:gapIn(it.ex), a, opts});
+      });
+      return qs.slice(0, 8);
+    }
+    function startQuiz(source){
+      const cat = window.currentExposureCat;
+      const items = source === 'hard' ? allAdjectivesList.filter(x => hardWords().includes(x.word)) : (adjectiveData[cat] || []).map(x => ({...x, category:cat}));
+      if (!items.length) return;
+      quiz = {qs: makeQuestions(items), i: 0, score: 0, wrong: [], title: source === 'hard' ? 'My difficult words' : cat};
+      drawQuiz(); document.getElementById('quizBox').scrollIntoView({behavior:'smooth', block:'start'});
+    }
+    function drawQuiz(){
+      const box = document.getElementById('quizBox'); box.hidden = false;
+      if (quiz.i >= quiz.qs.length){
+        const pct = Math.round(quiz.score * 100 / quiz.qs.length);
+        box.innerHTML = `<h3>✅ ${quiz.title}: ${quiz.score} / ${quiz.qs.length} (${pct}%)</h3>
+          <p>${pct === 100 ? 'Perfect – well done!' : pct >= 75 ? 'Great work! ' : 'Keep practising! '}${quiz.wrong.length ? 'The words you missed are now in ⭐ My difficult words.' : ''}</p>
+          <div class="quiz-actions"><button type="button" class="q-btn" onclick="startQuiz('topic')">Try this topic again</button>
+          <button type="button" class="q-btn" onclick="startQuiz('hard')" ${hardWords().length ? '' : 'disabled'}>⭐ Practise my difficult words</button>
+          <button type="button" class="q-btn ghost" onclick="document.getElementById('quizBox').hidden=true">Close</button></div>`;
+        return;
+      }
+      const q = quiz.qs[quiz.i];
+      box.innerHTML = `<div class="quiz-head"><b>Check yourself – ${quiz.title}</b><span>Question ${quiz.i + 1} of ${quiz.qs.length} · score ${quiz.score}</span></div>
+        <p class="quiz-q">${q.q}</p>${q.s ? `<p class="quiz-s">${q.s}</p>` : ''}
+        <div class="quiz-opts">${q.opts.map(o => `<button type="button" class="q-opt" onclick="answerQuiz(this, ${JSON.stringify(o).replace(/"/g,'&quot;')})">${o}</button>`).join('')}</div>
+        <p class="quiz-fb" id="quizFb"></p>`;
+    }
+    function answerQuiz(btn, o){
+      const q = quiz.qs[quiz.i]; if (q.done) return; q.done = true;
+      const ok = o === q.a;
+      document.querySelectorAll('#quizBox .q-opt').forEach(b => { b.disabled = true; if (b.textContent === q.a) b.classList.add('ok'); });
+      if (ok){ quiz.score++; if (quiz.title === 'My difficult words') setHard(hardWords().filter(w => w !== q.w)); } else { btn.classList.add('no'); quiz.wrong.push(q.w); setHard([...hardWords(), q.w]); }
+      const x = xOf(q.w);
+      document.getElementById('quizFb').innerHTML = `${ok ? '✔ Correct!' : '✘ The answer is <b>' + q.a + '</b>.'}
+        <button type="button" class="q-btn" onclick="quiz.i++; drawQuiz()">${quiz.i + 1 < quiz.qs.length ? 'Next ➜' : 'See my score'}</button>`;
+      if (ok) sayWord(q.a);
+    }
+
+    /* pronunciation: the browser reads the word (British English when available) */
+    function pickVoice(){ try { const v = speechSynthesis.getVoices(); return v.find(x=>/en-GB/i.test(x.lang) && /Google|Natural|Libby|Sonia|Daniel/i.test(x.name)) || v.find(x=>/en-GB/i.test(x.lang)) || v.find(x=>/^en/i.test(x.lang)) || null; } catch(e){ return null; } }
+    function say(text, rate){ try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = 'en-GB'; const v = pickVoice(); if (v) u.voice = v; u.rate = rate || 0.9; speechSynthesis.speak(u); } catch(e){} }
+    function sayWord(w){ say(w, 0.85); }
+    function saySentence(btn){ const p = btn.closest('p'); if (p) say(p.textContent.replace('🔊','').trim(), 0.95); }
+    try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => {}; } catch(e){}
+
     function renderExposure(cat) {
+      window.currentExposureCat = cat; setTimeout(updateHardBtn, 0);
       const grid = document.getElementById('exposure-grid-content');
       grid.innerHTML = adjectiveData[cat].map((item, i) => `
         <div class="exposure-card" style="background: ${cardWatercolours[i % cardWatercolours.length]};">
-          <span class="badge-basic">${item.basic}</span>
-          <h3>${item.word} <span class="badge-register">${item.reg}</span></h3>
+          <div class="card-top"><span class="badge-basic">${item.basic}</span><span class="card-tools"><button type="button" class="star-btn ${hardWords().includes(item.word) ? 'on' : ''}" data-star="${item.word}" onclick="toggleHard(${JSON.stringify(item.word).replace(/"/g,'&quot;')})" title="Add to my difficult words" aria-label="Add ${item.word} to my difficult words">★</button><span class="badge-register">${item.reg}</span></span></div>
+          <h3>${item.word}${item.alt ? ` <span class="alt-word">– ${item.alt}</span>` : ''}
+            <button type="button" class="say-btn" onclick="sayWord(${JSON.stringify(item.word.replace(/\s*\(.*?\)/,'') + (item.alt ? ', ' + item.alt : '')).replace(/"/g,'&quot;')})" aria-label="Listen to ${item.word}" title="Listen">🔊</button>
+</h3>
+          ${xOf(item.word).st ? `<p class="stress" title="Stressed syllable in bold">🗣️ ${stressHTML(xOf(item.word).st)}</p>` : ''}
           <p style="margin-bottom:10px; font-size:16px; color:var(--text-2);">${item.def}</p>
-          <p style="font-size:17px; line-height: 1.6;">${item.ex}</p>
+          <p style="font-size:17px; line-height: 1.6;">${item.ex} <button type="button" class="say-btn small" onclick="saySentence(this)" aria-label="Listen to the example" title="Listen to the example">🔊</button></p>
+          ${xOf(item.word).col.length ? `<p class="cols"><span>Common phrases:</span> ${xOf(item.word).col.map(c => `<i>${c}</i>`).join(' · ')}</p>` : ''}
         </div>
       `).join('');
     }
